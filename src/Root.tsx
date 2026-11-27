@@ -3,6 +3,7 @@ import { Composition } from "remotion";
 import { Episode, ShotStill, totalFrames } from "./ep1/Episode";
 import { LongEpisode, longFrames } from "./ep1/Long";
 import { Episode as Episode2, ShotStill as ShotStill2, totalFrames as totalFrames2 } from "./ep2/Episode";
+import { Episode as Episode3, ShotStill as ShotStill3, totalFrames as totalFrames3 } from "./ep3/Episode";
 
 export const Root: React.FC = () => (
   <>
@@ -12,5 +13,7 @@ export const Root: React.FC = () => (
     <Composition id="Shot" component={ShotStill} width={1080} height={1920} fps={30} durationInFrames={300} defaultProps={{ id: 1 }} />
     <Composition id="ShortEp2" component={Episode2} width={1080} height={1920} fps={30} durationInFrames={totalFrames2(30)} defaultProps={{ captions: true, music: false }} />
     <Composition id="ShotEp2" component={ShotStill2} width={1080} height={1920} fps={30} durationInFrames={300} defaultProps={{ id: 1 }} />
+    <Composition id="ShortEp3" component={Episode3} width={1080} height={1920} fps={30} durationInFrames={totalFrames3(30)} defaultProps={{ captions: true, music: true }} />
+    <Composition id="ShotEp3" component={ShotStill3} width={1080} height={1920} fps={30} durationInFrames={300} defaultProps={{ id: 1 }} />
   </>
 );
