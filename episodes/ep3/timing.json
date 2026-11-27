@@ -1,0 +1,971 @@
+{
+ "voice": "Andra (ElevenLabs, Neutral and Diplomatic, stability 50, similarity 75)",
+ "speed": 1.0,
+ "total": 84.0,
+ "shots": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 2.9,
+   "words": [
+    {
+     "w": "Kopi",
+     "start": 0.0,
+     "end": 0.56
+    },
+    {
+     "w": "ditemukan",
+     "start": 0.56,
+     "end": 0.68
+    },
+    {
+     "w": "oleh",
+     "start": 0.68,
+     "end": 1.34
+    },
+    {
+     "w": "kambing",
+     "start": 1.34,
+     "end": 1.82
+    },
+    {
+     "w": "yang",
+     "start": 1.82,
+     "end": 2.04
+    },
+    {
+     "w": "menari.",
+     "start": 2.04,
+     "end": 2.9
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "start": 2.9,
+   "end": 5.68,
+   "words": [
+    {
+     "w": "Ceritanya",
+     "start": 3.16,
+     "end": 3.58
+    },
+    {
+     "w": "sudah",
+     "start": 3.58,
+     "end": 3.78
+    },
+    {
+     "w": "diceritakan",
+     "start": 3.78,
+     "end": 4.48
+    },
+    {
+     "w": "jutaan",
+     "start": 4.48,
+     "end": 5.26
+    },
+    {
+     "w": "kali.",
+     "start": 5.26,
+     "end": 5.68
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "start": 6.14,
+   "end": 13.48,
+   "words": [
+    {
+     "w": "Sekitar",
+     "start": 6.14,
+     "end": 6.42
+    },
+    {
+     "w": "tahun",
+     "start": 6.42,
+     "end": 6.76
+    },
+    {
+     "w": "850,",
+     "start": 6.76,
+     "end": 8.48
+    },
+    {
+     "w": "penggembala",
+     "start": 8.48,
+     "end": 9.04
+    },
+    {
+     "w": "bernama",
+     "start": 9.04,
+     "end": 9.66
+    },
+    {
+     "w": "Kaldi",
+     "start": 9.66,
+     "end": 10.12
+    },
+    {
+     "w": "melihat",
+     "start": 10.12,
+     "end": 11.08
+    },
+    {
+     "w": "kambingnya",
+     "start": 11.08,
+     "end": 11.22
+    },
+    {
+     "w": "menari",
+     "start": 11.22,
+     "end": 11.78
+    },
+    {
+     "w": "setelah",
+     "start": 11.78,
+     "end": 12.12
+    },
+    {
+     "w": "makan",
+     "start": 12.12,
+     "end": 12.5
+    },
+    {
+     "w": "buah",
+     "start": 12.5,
+     "end": 12.78
+    },
+    {
+     "w": "merah.",
+     "start": 12.78,
+     "end": 13.48
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "start": 13.86,
+   "end": 17.2,
+   "words": [
+    {
+     "w": "Kambing-kambing",
+     "start": 13.86,
+     "end": 14.1
+    },
+    {
+     "w": "itu",
+     "start": 14.1,
+     "end": 14.38
+    },
+    {
+     "w": "melompat",
+     "start": 14.38,
+     "end": 15.3
+    },
+    {
+     "w": "semalaman,",
+     "start": 15.3,
+     "end": 16.0
+    },
+    {
+     "w": "tidak",
+     "start": 16.0,
+     "end": 16.36
+    },
+    {
+     "w": "bisa",
+     "start": 16.36,
+     "end": 16.62
+    },
+    {
+     "w": "tidur.",
+     "start": 16.62,
+     "end": 17.2
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "start": 17.2,
+   "end": 19.52,
+   "words": [
+    {
+     "w": "Kaldi",
+     "start": 17.7,
+     "end": 18.08
+    },
+    {
+     "w": "mencoba",
+     "start": 18.08,
+     "end": 18.46
+    },
+    {
+     "w": "buahnya",
+     "start": 18.46,
+     "end": 18.86
+    },
+    {
+     "w": "sendiri.",
+     "start": 18.86,
+     "end": 19.52
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "start": 19.9,
+   "end": 22.9,
+   "words": [
+    {
+     "w": "Tiba-tiba",
+     "start": 19.9,
+     "end": 20.6
+    },
+    {
+     "w": "dia",
+     "start": 20.6,
+     "end": 20.78
+    },
+    {
+     "w": "merasa",
+     "start": 20.78,
+     "end": 21.2
+    },
+    {
+     "w": "berenergi",
+     "start": 21.2,
+     "end": 22.28
+    },
+    {
+     "w": "berjam-jam.",
+     "start": 22.28,
+     "end": 22.9
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "start": 22.9,
+   "end": 26.3,
+   "words": [
+    {
+     "w": "Dia",
+     "start": 23.16,
+     "end": 23.32
+    },
+    {
+     "w": "membawanya",
+     "start": 23.32,
+     "end": 23.66
+    },
+    {
+     "w": "ke",
+     "start": 23.66,
+     "end": 24.0
+    },
+    {
+     "w": "biarawan,",
+     "start": 24.0,
+     "end": 24.72
+    },
+    {
+     "w": "dan",
+     "start": 24.72,
+     "end": 25.28
+    },
+    {
+     "w": "lahirlah",
+     "start": 25.28,
+     "end": 25.76
+    },
+    {
+     "w": "kopi.",
+     "start": 25.76,
+     "end": 26.3
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "start": 26.3,
+   "end": 28.2,
+   "words": [
+    {
+     "w": "Cerita",
+     "start": 26.3,
+     "end": 27.18
+    },
+    {
+     "w": "yang",
+     "start": 27.18,
+     "end": 27.26
+    },
+    {
+     "w": "bagus.",
+     "start": 27.26,
+     "end": 28.2
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "start": 28.2,
+   "end": 29.6,
+   "words": [
+    {
+     "w": "Hanya",
+     "start": 28.58,
+     "end": 28.62
+    },
+    {
+     "w": "satu",
+     "start": 28.62,
+     "end": 28.9
+    },
+    {
+     "w": "masalah.",
+     "start": 28.9,
+     "end": 29.6
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "start": 29.6,
+   "end": 34.0,
+   "words": [
+    {
+     "w": "Tidak",
+     "start": 30.06,
+     "end": 30.22
+    },
+    {
+     "w": "ada",
+     "start": 30.22,
+     "end": 30.58
+    },
+    {
+     "w": "yang",
+     "start": 30.58,
+     "end": 30.78
+    },
+    {
+     "w": "menulis",
+     "start": 30.78,
+     "end": 31.04
+    },
+    {
+     "w": "cerita",
+     "start": 31.04,
+     "end": 31.6
+    },
+    {
+     "w": "itu",
+     "start": 31.6,
+     "end": 31.74
+    },
+    {
+     "w": "selama",
+     "start": 31.74,
+     "end": 32.2
+    },
+    {
+     "w": "800",
+     "start": 32.2,
+     "end": 32.7
+    },
+    {
+     "w": "tahun.",
+     "start": 32.7,
+     "end": 34.0
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "start": 34.36,
+   "end": 41.0,
+   "words": [
+    {
+     "w": "Begini,",
+     "start": 34.36,
+     "end": 34.46
+    },
+    {
+     "w": "kisah",
+     "start": 34.46,
+     "end": 35.12
+    },
+    {
+     "w": "itu",
+     "start": 35.12,
+     "end": 35.3
+    },
+    {
+     "w": "pertama",
+     "start": 35.3,
+     "end": 35.7
+    },
+    {
+     "w": "kali",
+     "start": 35.7,
+     "end": 36.02
+    },
+    {
+     "w": "muncul",
+     "start": 36.02,
+     "end": 36.32
+    },
+    {
+     "w": "di",
+     "start": 36.32,
+     "end": 36.98
+    },
+    {
+     "w": "sebuah",
+     "start": 36.98,
+     "end": 37.32
+    },
+    {
+     "w": "buku",
+     "start": 37.32,
+     "end": 37.68
+    },
+    {
+     "w": "di",
+     "start": 37.68,
+     "end": 37.9
+    },
+    {
+     "w": "Roma,",
+     "start": 37.9,
+     "end": 38.58
+    },
+    {
+     "w": "tahun",
+     "start": 38.58,
+     "end": 38.92
+    },
+    {
+     "w": "1671.",
+     "start": 38.92,
+     "end": 41.0
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "start": 41.0,
+   "end": 45.4,
+   "words": [
+    {
+     "w": "Dan",
+     "start": 41.52,
+     "end": 41.76
+    },
+    {
+     "w": "di",
+     "start": 41.76,
+     "end": 42.24
+    },
+    {
+     "w": "versi",
+     "start": 42.24,
+     "end": 42.54
+    },
+    {
+     "w": "pertama",
+     "start": 42.54,
+     "end": 43.2
+    },
+    {
+     "w": "itu,",
+     "start": 43.2,
+     "end": 43.4
+    },
+    {
+     "w": "penggembalanya",
+     "start": 43.2,
+     "end": 43.94
+    },
+    {
+     "w": "bahkan",
+     "start": 43.94,
+     "end": 44.34
+    },
+    {
+     "w": "tidak",
+     "start": 44.34,
+     "end": 44.58
+    },
+    {
+     "w": "punya",
+     "start": 44.58,
+     "end": 44.84
+    },
+    {
+     "w": "nama.",
+     "start": 44.84,
+     "end": 45.4
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "start": 45.4,
+   "end": 48.92,
+   "words": [
+    {
+     "w": "Dia",
+     "start": 45.88,
+     "end": 45.96
+    },
+    {
+     "w": "juga",
+     "start": 45.96,
+     "end": 46.2
+    },
+    {
+     "w": "tidak",
+     "start": 46.2,
+     "end": 46.44
+    },
+    {
+     "w": "tinggal",
+     "start": 46.44,
+     "end": 46.76
+    },
+    {
+     "w": "di",
+     "start": 46.76,
+     "end": 46.96
+    },
+    {
+     "w": "Ethiopia,",
+     "start": 46.96,
+     "end": 48.0
+    },
+    {
+     "w": "tapi",
+     "start": 48.0,
+     "end": 48.08
+    },
+    {
+     "w": "di",
+     "start": 48.08,
+     "end": 48.4
+    },
+    {
+     "w": "Yaman.",
+     "start": 48.4,
+     "end": 48.92
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "start": 49.36,
+   "end": 52.4,
+   "words": [
+    {
+     "w": "Nama",
+     "start": 49.36,
+     "end": 49.64
+    },
+    {
+     "w": "Kaldi",
+     "start": 49.64,
+     "end": 50.2
+    },
+    {
+     "w": "baru",
+     "start": 50.2,
+     "end": 50.84
+    },
+    {
+     "w": "populer",
+     "start": 50.84,
+     "end": 51.22
+    },
+    {
+     "w": "di",
+     "start": 51.22,
+     "end": 51.4
+    },
+    {
+     "w": "abad",
+     "start": 51.4,
+     "end": 51.78
+    },
+    {
+     "w": "ke-20.",
+     "start": 51.78,
+     "end": 52.4
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "start": 52.4,
+   "end": 55.22,
+   "words": [
+    {
+     "w": "Jadi",
+     "start": 52.86,
+     "end": 53.12
+    },
+    {
+     "w": "dari",
+     "start": 53.12,
+     "end": 53.62
+    },
+    {
+     "w": "mana",
+     "start": 53.62,
+     "end": 53.98
+    },
+    {
+     "w": "kopi",
+     "start": 53.98,
+     "end": 54.26
+    },
+    {
+     "w": "sebenarnya",
+     "start": 54.26,
+     "end": 54.66
+    },
+    {
+     "w": "berasal?",
+     "start": 54.66,
+     "end": 55.22
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "start": 56.14,
+   "end": 60.36,
+   "words": [
+    {
+     "w": "Sejarah",
+     "start": 56.14,
+     "end": 56.62
+    },
+    {
+     "w": "kopi",
+     "start": 56.62,
+     "end": 56.88
+    },
+    {
+     "w": "yang",
+     "start": 56.88,
+     "end": 57.06
+    },
+    {
+     "w": "tercatat",
+     "start": 57.06,
+     "end": 57.76
+    },
+    {
+     "w": "dimulai",
+     "start": 57.76,
+     "end": 58.32
+    },
+    {
+     "w": "di",
+     "start": 58.32,
+     "end": 58.94
+    },
+    {
+     "w": "Yaman",
+     "start": 58.94,
+     "end": 59.38
+    },
+    {
+     "w": "abad",
+     "start": 59.38,
+     "end": 59.74
+    },
+    {
+     "w": "ke-15.",
+     "start": 59.74,
+     "end": 60.36
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "start": 60.72,
+   "end": 64.2,
+   "words": [
+    {
+     "w": "Para",
+     "start": 60.72,
+     "end": 60.9
+    },
+    {
+     "w": "sufi",
+     "start": 60.9,
+     "end": 61.36
+    },
+    {
+     "w": "meminumnya",
+     "start": 61.36,
+     "end": 62.1
+    },
+    {
+     "w": "untuk",
+     "start": 62.1,
+     "end": 62.4
+    },
+    {
+     "w": "begadang",
+     "start": 62.4,
+     "end": 63.0
+    },
+    {
+     "w": "berdoa",
+     "start": 63.0,
+     "end": 63.58
+    },
+    {
+     "w": "semalaman.",
+     "start": 63.58,
+     "end": 64.2
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "start": 64.2,
+   "end": 69.6,
+   "words": [
+    {
+     "w": "Dari",
+     "start": 64.78,
+     "end": 64.94
+    },
+    {
+     "w": "sana",
+     "start": 64.94,
+     "end": 65.42
+    },
+    {
+     "w": "kopi",
+     "start": 65.42,
+     "end": 65.8
+    },
+    {
+     "w": "menyebar",
+     "start": 65.8,
+     "end": 66.18
+    },
+    {
+     "w": "ke",
+     "start": 66.18,
+     "end": 66.38
+    },
+    {
+     "w": "Mekah,",
+     "start": 66.18,
+     "end": 67.18
+    },
+    {
+     "w": "Istanbul,",
+     "start": 67.18,
+     "end": 68.08
+    },
+    {
+     "w": "lalu",
+     "start": 68.08,
+     "end": 68.34
+    },
+    {
+     "w": "seluruh",
+     "start": 68.34,
+     "end": 68.84
+    },
+    {
+     "w": "dunia.",
+     "start": 68.84,
+     "end": 69.6
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "start": 69.9,
+   "end": 71.8,
+   "words": [
+    {
+     "w": "Kambing-kambing",
+     "start": 69.9,
+     "end": 70.12
+    },
+    {
+     "w": "itu",
+     "start": 70.12,
+     "end": 70.7
+    },
+    {
+     "w": "memang",
+     "start": 70.7,
+     "end": 71.0
+    },
+    {
+     "w": "menari.",
+     "start": 71.0,
+     "end": 71.8
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "start": 71.8,
+   "end": 74.98,
+   "words": [
+    {
+     "w": "Tapi",
+     "start": 72.04,
+     "end": 72.38
+    },
+    {
+     "w": "di",
+     "start": 72.38,
+     "end": 72.62
+    },
+    {
+     "w": "atas",
+     "start": 72.62,
+     "end": 72.84
+    },
+    {
+     "w": "kertas,",
+     "start": 72.84,
+     "end": 73.04
+    },
+    {
+     "w": "bukan",
+     "start": 72.84,
+     "end": 73.38
+    },
+    {
+     "w": "di",
+     "start": 73.38,
+     "end": 74.04
+    },
+    {
+     "w": "padang",
+     "start": 74.04,
+     "end": 74.5
+    },
+    {
+     "w": "Ethiopia.",
+     "start": 74.5,
+     "end": 74.98
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "start": 75.86,
+   "end": 79.0,
+   "words": [
+    {
+     "w": "Jadi",
+     "start": 75.86,
+     "end": 76.12
+    },
+    {
+     "w": "kopi",
+     "start": 76.12,
+     "end": 76.76
+    },
+    {
+     "w": "memang",
+     "start": 76.76,
+     "end": 77.06
+    },
+    {
+     "w": "ditemukan",
+     "start": 77.06,
+     "end": 77.64
+    },
+    {
+     "w": "oleh",
+     "start": 77.64,
+     "end": 77.96
+    },
+    {
+     "w": "kambing",
+     "start": 77.96,
+     "end": 78.38
+    },
+    {
+     "w": "yang",
+     "start": 78.38,
+     "end": 78.52
+    },
+    {
+     "w": "menari.",
+     "start": 78.52,
+     "end": 79.0
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "start": 79.0,
+   "end": 83.76,
+   "words": [
+    {
+     "w": "Hanya",
+     "start": 79.48,
+     "end": 79.68
+    },
+    {
+     "w": "saja,",
+     "start": 79.68,
+     "end": 80.24
+    },
+    {
+     "w": "kambing",
+     "start": 80.24,
+     "end": 80.78
+    },
+    {
+     "w": "itu",
+     "start": 80.78,
+     "end": 81.16
+    },
+    {
+     "w": "baru",
+     "start": 81.16,
+     "end": 81.5
+    },
+    {
+     "w": "menari",
+     "start": 81.5,
+     "end": 82.0
+    },
+    {
+     "w": "800",
+     "start": 82.0,
+     "end": 82.54
+    },
+    {
+     "w": "tahun",
+     "start": 82.54,
+     "end": 83.18
+    },
+    {
+     "w": "kemudian.",
+     "start": 83.18,
+     "end": 83.76
+    }
+   ]
+  }
+ ]
+}
