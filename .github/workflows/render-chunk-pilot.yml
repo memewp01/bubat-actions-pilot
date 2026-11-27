@@ -1,0 +1,74 @@
+name: render-chunk-pilot
+
+# Pilot: render ONE 150-frame chunk of Perang Bubat ep2 (ShortEp2) on a
+# GitHub-hosted runner and upload it as an artifact.
+# Local baseline (this VM, 1.5 CPU, 1080p): chunk 1 (frames 0-149) took
+# ~62 min (2026-11-25 15:21 -> 16:23 WIB). Compare wall time, billed
+# minutes, file size and frames against that.
+# Triggered by push to main (pilot) and manually via workflow_dispatch.
+# Private repo: 2,000 free Linux minutes/month on GitHub Free.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      frames:
+        description: "Frame range, e.g. 0-149"
+        default: "0-149"
+        required: true
+      scale:
+        description: "Render scale (empty = native 1080p, 0.75 = 810p)"
+        default: ""
+        required: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      # voice.mp3 is binary and cannot travel in the snapshot push, so it
+      # is stored base64-encoded and decoded here before the render.
+      - name: Decode voice
+        run: |
+          base64 -d public/ep2/voice.mp3.b64 > public/ep2/voice.mp3
+          ls -lh public/ep2/
+
+      - name: Install dependencies
+        run: npm ci
+        env:
+          npm_config_onnxruntime_node_install_cuda: skip
+
+      - name: Install browser for Remotion
+        run: npx remotion browser install
+
+      - name: Render chunk
+        run: |
+          FRAMES="${{ github.event.inputs.frames }}"
+          if [ -z "$FRAMES" ]; then FRAMES="0-149"; fi
+          SCALE="${{ github.event.inputs.scale }}"
+          if [ -n "$SCALE" ]; then SCALE_ARG="--scale $SCALE"; else SCALE_ARG=""; fi
+          echo "Rendering frames $FRAMES scale=${SCALE:-native}"
+          date -u +%FT%TZ
+          npx remotion render src/index.ts ShortEp2 chunk.mp4 --codec=h264 --crf=18 --frames="$FRAMES" $SCALE_ARG --timeout=180000
+          date -u +%FT%TZ
+
+      - name: Probe result
+        run: |
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 chunk.mp4
+          ls -lh chunk.mp4
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ github.event.inputs.frames || '0-149' }}
+          path: chunk.mp4
+          retention-days: 7
