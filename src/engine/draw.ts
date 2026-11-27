@@ -6,7 +6,7 @@ export type Hat = "none" | "top" | "bowler" | "flatcap" | "stripecap" | "cabbie"
 export type Eyes = "dot" | "wide" | "closed" | "half" | "angry" | "happy" | "sad";
 export type Mouth = "smile" | "flat" | "open" | "frown" | "o" | "grin" | "wavy";
 export type Arm = "down" | "hips" | "wave" | "point" | "hold" | "up" | "cross" | "shrug" | "drink" | "warm";
-export type Prop = "none" | "newspaper" | "mug" | "teacup" | "sandwich" | "coin" | "cane" | "whip" | "plate";
+export type Prop = "none" | "newspaper" | "mug" | "teacup" | "sandwich" | "coin" | "cane" | "whip" | "plate" | "berry";
 
 export type ToonSpec = {
   hat: Hat; hatColor?: string; band?: string;
@@ -82,6 +82,14 @@ function drawProp(g: CanvasRenderingContext2D, p: Prop, x: number, y: number, t:
   } else if (p === "plate") {
     g.fillStyle = "#f4f1ea"; g.beginPath(); g.ellipse(x, y - 4, 48, 14, 0, 0, Math.PI * 2); g.fill(); g.stroke();
     g.fillStyle = "#c98b4a"; g.beginPath(); g.ellipse(x - 8, y - 14, 22, 10, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+  } else if (p === "berry") {
+    // cluster of red coffee cherries on a small stem
+    g.strokeStyle = "#3a6a2a"; g.lineWidth = 6;
+    g.beginPath(); g.moveTo(x, y - 30); g.lineTo(x + 8, y - 70); g.stroke();
+    for (const [dx, dy] of [[-16, -18], [14, -30], [-2, -52]] as const) {
+      g.fillStyle = "#c22a2a"; g.beginPath(); g.arc(x + dx, y + dy, 15, 0, Math.PI * 2); g.fill(); g.strokeStyle = INK; g.lineWidth = 4; g.stroke();
+      g.fillStyle = "rgba(255,255,255,0.35)"; g.beginPath(); g.arc(x + dx - 5, y + dy - 5, 5, 0, Math.PI * 2); g.fill();
+    }
   }
 }
 
