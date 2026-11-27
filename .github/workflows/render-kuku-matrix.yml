@@ -1,0 +1,120 @@
+name: render-kuku-matrix
+
+# Episode 07_kuku ("Pamali Potong Kuku Malam Hari") — kit v2 (animated-shorts-kit, Premium Light Full).
+# Renders the "Video" composition (1080x1920) in 14 parallel 150-frame chunks
+# (67.24 s x 30 fps = 2017 frames; last chunk 1950-2016 = 67 frames).
+# One workflow_dispatch starts all 14 jobs on separate runners; each job
+# uploads its own chunk artifact.
+# Project lives in the kuku/ subfolder (NOT repo root — ep3 project still lives
+# at repo root, magrib project in magrib/; nothing there is overwritten).
+# Private repo: 2,000 free Linux minutes/month on GitHub Free (20 concurrent
+# jobs). 14 chunks x ~15-20 min = ~210-280 min per full render (kit v2 has a
+# postprocessing chain, so chunks may run slower than ep3's 10-19 min).
+#
+# Per-chunk safety net (same as magrib/ep3, 2026-11-27): after rendering, each job
+# verifies its chunk with ffprobe BEFORE uploading the artifact — file must
+# exist and be non-empty, duration must match the chunk's frame count
+# (150 frames = 5.0 s, last chunk 67 frames = 2.23 s, tolerance 0.4 s),
+# video codec must be h264 and audio codec AAC. Any mismatch FAILS the job
+# so a bad chunk is caught immediately instead of being uploaded.
+# Trigger: workflow_dispatch only (no push trigger — a re-uploaded fix must
+# not silently start a full 14-job re-render).
+on:
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: kuku
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { chunk: 0, frames: "0-149" }
+          - { chunk: 1, frames: "150-299" }
+          - { chunk: 2, frames: "300-449" }
+          - { chunk: 3, frames: "450-599" }
+          - { chunk: 4, frames: "600-749" }
+          - { chunk: 5, frames: "750-899" }
+          - { chunk: 6, frames: "900-1049" }
+          - { chunk: 7, frames: "1050-1199" }
+          - { chunk: 8, frames: "1200-1349" }
+          - { chunk: 9, frames: "1350-1499" }
+          - { chunk: 10, frames: "1500-1649" }
+          - { chunk: 11, frames: "1650-1799" }
+          - { chunk: 12, frames: "1800-1949" }
+          - { chunk: 13, frames: "1950-2016" }
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: kuku/package-lock.json
+
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      # voice.mp3 is stored base64-encoded (same pattern as ep3/magrib: the browser
+      # upload path cannot be trusted with raw binary). Decode it here; the
+      # plain mp3 is also in the repo as a fallback.
+      - name: Decode voice
+        run: |
+          if [ -f public/07_kuku/voice.mp3.b64 ]; then base64 -d public/07_kuku/voice.mp3.b64 > public/07_kuku/voice.mp3; fi
+          ls -lh public/07_kuku/
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install browser for Remotion
+        run: npx remotion browser install
+
+      - name: Render chunk
+        run: |
+          echo "Rendering frames ${{ matrix.frames }} (VIDEO=07_kuku, Full light)"
+          date -u +%FT%TZ
+          VIDEO=07_kuku REMOTION_LOOK=full npx remotion render src/index.ts Video chunk.mp4 --codec=h264 --crf=18 --frames="${{ matrix.frames }}" --timeout=180000
+          date -u +%FT%TZ
+
+      # Safety net: verify the chunk BEFORE uploading. Any failure here
+      # fails the job, so a defective chunk is never uploaded as an artifact.
+      - name: Verify chunk
+        run: |
+          set -euo pipefail
+          FRAMES="${{ matrix.frames }}"
+          START="${FRAMES%-*}"; END="${FRAMES#*-}"
+          COUNT=$(( END - START + 1 ))
+          test -s chunk.mp4 || { echo "FAIL: chunk.mp4 missing or empty"; exit 1; }
+          VCODEC=$(ffprobe -v error -select_streams v:0 -show_entries stream=codec_name -of csv=p=0 chunk.mp4)
+          ACODEC=$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 chunk.mp4)
+          DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 chunk.mp4)
+          python3 - "$VCODEC" "$ACODEC" "$DUR" "$COUNT" <<'EOF'
+          import sys
+          v, a, dur, count = sys.argv[1], sys.argv[2], float(sys.argv[3]), int(sys.argv[4])
+          expected = count / 30
+          ok = True
+          if v != "h264":
+              print(f"FAIL: video codec {v} != h264"); ok = False
+          if a != "aac":
+              print(f"FAIL: audio codec {a} != aac"); ok = False
+          if abs(dur - expected) > 0.4:
+              print(f"FAIL: duration {dur:.3f}s != expected {expected:.3f}s ({count} frames, tolerance 0.4s)"); ok = False
+          print(f"chunk OK: frames={count} v={v} a={a} duration={dur:.3f}s expected={expected:.3f}s")
+          sys.exit(0 if ok else 1)
+          EOF
+
+      - name: Probe result
+        run: |
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 chunk.mp4
+          ls -lh chunk.mp4
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kuku-chunk-${{ matrix.frames }}
+          path: kuku/chunk.mp4
+          retention-days: 7
