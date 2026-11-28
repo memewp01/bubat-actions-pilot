@@ -63,8 +63,8 @@ jobs:
       # plain mp3 is also in the repo as a fallback.
       - name: Decode voice
         run: |
-          if [ -f public/13_kuku/voice.mp3.b64 ]; then base64 -d public/13_kuku/voice.mp3.b64 > public/13_kuku/voice.mp3; fi
-          ls -lh public/13_kuku/
+          if [ -f public/13_haji/voice.mp3.b64 ]; then base64 -d public/13_haji/voice.mp3.b64 > public/13_haji/voice.mp3; fi
+          ls -lh public/13_haji/
 
       - name: Install dependencies
         run: npm ci
