@@ -1,0 +1,117 @@
+name: render-pocong-matrix
+
+# Episode 16_pocong_takut ("Pocong Takut Sama Anak Kecil") — kit v2 (animated-shorts-kit, Premium Light Full).
+# Renders the "Video" composition (1080x1920) in 11 parallel chunks
+# (54.204 s x 30 fps = 1627 frames; 10 x 150 frames + last chunk 1500-1626 = 127 frames).
+# One workflow_dispatch starts all 11 jobs on separate runners; each job
+# uploads its own chunk artifact.
+# Project lives in the kuku/ subfolder (NOT repo root — ep3 project still lives
+# at repo root, magrib project in magrib/; the kuku project also hosts other
+# episodes alongside 07_kuku; nothing there is overwritten).
+# Repo is PUBLIC since 2026-11-28 (private quota of 2,000 min/month ran out):
+# public repos get free GitHub Actions minutes.
+#
+# Per-chunk safety net (same as magrib/kuku/haji): after rendering, each job
+# verifies its chunk with ffprobe BEFORE uploading the artifact — file must
+# exist and be non-empty, duration must match the chunk's frame count
+# (150 frames = 5.0 s, last chunk 127 frames = 4.23 s, tolerance 0.4 s),
+# video codec must be h264 and audio codec AAC. Any mismatch FAILS the job
+# so a bad chunk is caught immediately instead of being uploaded.
+# Trigger: workflow_dispatch only (no push trigger — a re-uploaded fix must
+# not silently start a full 11-job re-render).
+on:
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: kuku
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { chunk: 0, frames: "0-149" }
+          - { chunk: 1, frames: "150-299" }
+          - { chunk: 2, frames: "300-449" }
+          - { chunk: 3, frames: "450-599" }
+          - { chunk: 4, frames: "600-749" }
+          - { chunk: 5, frames: "750-899" }
+          - { chunk: 6, frames: "900-1049" }
+          - { chunk: 7, frames: "1050-1199" }
+          - { chunk: 8, frames: "1200-1349" }
+          - { chunk: 9, frames: "1350-1499" }
+          - { chunk: 10, frames: "1500-1626" }
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: kuku/package-lock.json
+
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      # voice.mp3 is stored base64-encoded (same pattern as ep3/magrib/kuku/haji: the browser
+      # upload path cannot be trusted with raw binary). Decode it here; the
+      # plain mp3 is also in the repo as a fallback.
+      - name: Decode voice
+        run: |
+          if [ -f public/16_pocong_takut/voice.mp3.b64 ]; then base64 -d public/16_pocong_takut/voice.mp3.b64 > public/16_pocong_takut/voice.mp3; fi
+          ls -lh public/16_pocong_takut/
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install browser for Remotion
+        run: npx remotion browser install
+
+      - name: Render chunk
+        run: |
+          echo "Rendering frames ${{ matrix.frames }} (VIDEO=16_pocong_takut, Full light)"
+          date -u +%FT%TZ
+          VIDEO=16_pocong_takut REMOTION_LOOK=full npx remotion render src/index.ts Video chunk.mp4 --codec=h264 --crf=18 --frames="${{ matrix.frames }}" --timeout=180000
+          date -u +%FT%TZ
+
+      # Safety net: verify the chunk BEFORE uploading. Any failure here
+      # fails the job, so a defective chunk is never uploaded as an artifact.
+      - name: Verify chunk
+        run: |
+          set -euo pipefail
+          FRAMES="${{ matrix.frames }}"
+          START="${FRAMES%-*}"; END="${FRAMES#*-}"
+          COUNT=$(( END - START + 1 ))
+          test -s chunk.mp4 || { echo "FAIL: chunk.mp4 missing or empty"; exit 1; }
+          VCODEC=$(ffprobe -v error -select_streams v:0 -show_entries stream=codec_name -of csv=p=0 chunk.mp4)
+          ACODEC=$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 chunk.mp4)
+          DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 chunk.mp4)
+          python3 - "$VCODEC" "$ACODEC" "$DUR" "$COUNT" <<'EOF'
+          import sys
+          v, a, dur, count = sys.argv[1], sys.argv[2], float(sys.argv[3]), int(sys.argv[4])
+          expected = count / 30
+          ok = True
+          if v != "h264":
+              print(f"FAIL: video codec {v} != h264"); ok = False
+          if a != "aac":
+              print(f"FAIL: audio codec {a} != aac"); ok = False
+          if abs(dur - expected) > 0.4:
+              print(f"FAIL: duration {dur:.3f}s != expected {expected:.3f}s ({count} frames, tolerance 0.4s)"); ok = False
+          print(f"chunk OK: frames={count} v={v} a={a} duration={dur:.3f}s expected={expected:.3f}s")
+          sys.exit(0 if ok else 1)
+          EOF
+
+      - name: Probe result
+        run: |
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 chunk.mp4
+          ls -lh chunk.mp4
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pocong-chunk-${{ matrix.frames }}
+          path: kuku/chunk.mp4
+          retention-days: 7
